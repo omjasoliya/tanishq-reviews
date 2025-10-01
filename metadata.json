@@ -1,0 +1,5 @@
+{
+  "name": "Reviso UI Clone",
+  "description": "A UI clone of the reviso.ai website, created for fun and demonstration purposes. This app showcases a modern, dark-themed landing page for a SaaS product using React and Tailwind CSS.",
+  "requestFramePermissions": []
+}
