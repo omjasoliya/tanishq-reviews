@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { GoogleGenAI } from "@google/genai";
+import lottie from "lottie-web";
 
 // Cafe branding constants
 const CAFE_NAME = "DERO";
@@ -24,7 +25,7 @@ const LottiePlayer: React.FC<{ animationPath: string; className?: string; }> = (
                 const animationData = await response.json();
 
                 if (animationContainer.current && (window as any).lottie) {
-                    anim = (window as any).lottie.loadAnimation({
+                    anim = lottie.loadAnimation({
                         container: animationContainer.current,
                         renderer: 'svg',
                         loop: true,
