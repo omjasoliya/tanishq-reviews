@@ -132,7 +132,8 @@ const FeedbackMethod: React.FC<{ onPrivate: () => void; onPublic: () => void; }>
         <Stepper currentStep={2} />
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Your Feedback, <span className="text-purple-400">Your Way</span></h1>
         <p className="text-gray-400 mb-8 text-sm max-w-sm mx-auto">We apologize for any inconvenience. Share your experience in the way that feels right for you.</p>
-        <LottiePlayer animationPath="./components/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
+        {/* <LottiePlayer animationPath="./components/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" /> */}
+        <LottiePlayer animationPath="./public/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
         <div className="flex flex-col space-y-3">
              <button onClick={onPublic} className="bg-purple-600 text-white font-bold py-4 px-6 rounded-full hover:bg-purple-700 transition-all duration-300 transform hover:scale-105">
                 Share Publicly
@@ -155,7 +156,8 @@ const PrivateFeedbackForm: React.FC<{ onSubmit: () => void }> = ({ onSubmit }) =
             <Stepper currentStep={3} />
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">We’re Here to <span className="text-purple-400">Listen</span></h1>
             <p className="text-gray-400 mb-8 text-sm max-w-sm mx-auto">Thank you for sharing your feedback privately. Your thoughts help us get better. If you’re comfortable, please leave your contact info so we can reach out and assist you directly.</p>
-            <LottiePlayer animationPath="./components/badfeedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
+            {/* <LottiePlayer animationPath="./components/badfeedback-animation.json" className="w-64 h-64 mx-auto mb-8" /> */}
+            <LottiePlayer animationPath="./public/badfeedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
             <form onSubmit={handleSubmit} className="space-y-4 text-left">
                 <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">Your Name</label>
@@ -281,7 +283,8 @@ const GeneratingView: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-purple-400 mb-8">Crafting Your Perfect Review...</h2>
             <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-8">
                 <div className="flex flex-col items-center justify-center">
-                    <LottiePlayer animationPath='./components/generating-animation.json' className="w-[32rem] h-[32rem] max-w-full mx-auto mb-4" />
+                    {/* <LottiePlayer animationPath='./components/generating-animation.json' className="w-[32rem] h-[32rem] max-w-full mx-auto mb-4" /> */}
+                    <LottiePlayer animationPath='./public/generating-animation.json' className="w-[32rem] h-[32rem] max-w-full mx-auto mb-4" />
                     <p className="text-gray-400 animate-pulse-text text-lg">Our AI is brewing something special!</p>
                 </div>
             </div>
