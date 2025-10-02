@@ -178,14 +178,14 @@ const SubmissionSuccess: React.FC = () => (
 // --- MODAL COMPONENTS ---
 
 const TermsModal: React.FC<{ onClose: () => void; }> = ({ onClose }) => (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-60 p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[60] p-4" onClick={onClose}>
         <div className="bg-[#1c1c1e] border border-gray-700 rounded-2xl p-8 max-w-md w-full relative text-center animate-fadeInUp" onClick={e => e.stopPropagation()}>
             <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
                 <CloseIcon />
             </button>
-            <h3 className="text-2xl font-bold text-purple-400 mb-4">Guidelines</h3>
+            <h3 className="text-2xl font-bold text-purple-400 mb-4">Our Terms</h3>
             <p className="text-gray-300 text-left">
-                By sharing your review, you acknowledge that our AI-crafted content is designed to make the review process easier while faithfully conveying your personal experience and thoughts about the business.
+                By sharing your review, you acknowledge that our AI-assisted content is crafted to simplify the review process while authentically capturing your perspectives and sentiments regarding the establishment.
             </p>
         </div>
     </div>
@@ -210,7 +210,7 @@ const PostReviewModal: React.FC<{ onClose: () => void; }> = ({ onClose }) => {
     }, [countdown, onClose]);
     
     return (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-60 p-4">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
             <div className="bg-[#1c1c1e] border border-gray-700 rounded-2xl p-6 sm:p-8 max-w-md w-full relative text-center animate-fadeInUp">
                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">Post Review</h3>
                  <p className="text-gray-400 mb-6 text-sm">Excellent feature! Copying review details is quick and seamless, making it super easy to reuse feedback across platforms and boost efficiency.</p>
@@ -344,7 +344,10 @@ const ReviewDisplay: React.FC<{ review: string; onRegenerate: () => void; onCopy
                 </div>
             </div>
              <p className="text-sm text-gray-500 mb-8 px-4">
-                If the sentiments we’ve suggested match your experience, click 'Continue' to copy the review and proceed. If you’d like a different take, our AI has your back. Just hit 'Try again' and we’ll try again, ensuring your review is perfectly crafted.
+                If our expressed impressions resonate with you, please proceed. For further details,{' '}
+                <button onClick={onShowTerms} className="text-purple-400 hover:text-purple-300 underline focus:outline-none">
+                    explore here
+                </button>.
             </p>
              <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <button onClick={onRegenerate} className="flex-1 bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors">
