@@ -191,59 +191,6 @@ const TermsModal: React.FC<{ onClose: () => void; }> = ({ onClose }) => (
     </div>
 );
 
-const PostReviewModal: React.FC<{ onClose: () => void; }> = ({ onClose }) => {
-    const [countdown, setCountdown] = useState(5);
-
-    useEffect(() => {
-        if (countdown <= 0) {
-        // auto redirect
-        window.open(GOOGLE_REVIEW_URL, '_blank', 'noopener,noreferrer');
-        onClose();
-        return;
-        }
-
-        const timerId = setTimeout(() => {
-        setCountdown(prev => prev - 1);
-        }, 1000);
-
-        return () => clearTimeout(timerId);
-    }, [countdown, onClose]);
-    
-    return (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
-            <div className="bg-[#1c1c1e] border border-gray-700 rounded-2xl p-6 sm:p-8 max-w-md w-full relative text-center animate-fadeInUp">
-                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">Post Review</h3>
-                 <p className="text-gray-400 mb-6 text-sm">Excellent feature! Copying review details is quick and seamless, making it super easy to reuse feedback across platforms and boost efficiency.</p>
-                 <div className="bg-gray-900/50 border border-gray-700 rounded-xl p-4 sm:p-6 text-center">
-                    <div className="flex justify-center text-yellow-400 mb-4 space-x-1">
-                        {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
-                    </div>
-                    <textarea 
-                        className="w-full bg-gray-800 border border-gray-600 rounded-lg p-3 text-sm text-gray-300 placeholder-gray-500 focus:ring-2 focus:ring-purple-500 outline-none transition" 
-                        rows={3} 
-                        placeholder="Share details of your own experience at this place"
-                    ></textarea>
-                    <button className="w-full mt-4 bg-gray-700/50 border border-gray-600 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-700 transition-colors">
-                        <PhotoIcon />
-                        Add photos and videos
-                    </button>
-                 </div>
-                 <button
-                    disabled={countdown > 0}
-                    className={`w-full mt-6 font-bold py-4 px-6 rounded-full transition-colors
-                        ${countdown > 0
-                        ? 'bg-gray-800 border border-gray-700 text-white opacity-50 cursor-not-allowed'
-                        : 'bg-gray-800 border border-gray-700 text-white hover:bg-gray-900'
-                        }`}
-                    >
-                    {countdown > 0 ? `Continue (${countdown}s)` : 'Continue'}
-                </button>
-            </div>
-        </div>
-    );
-};
-
-
 // --- POSITIVE FLOW (AI REVIEW GENERATION) ---
 
 const KeywordSelector: React.FC<{
@@ -350,11 +297,11 @@ const ReviewDisplay: React.FC<{ review: string; onRegenerate: () => void; onCopy
                 </button>.
             </p>
              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <button onClick={onRegenerate} className="flex-1 bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors">
-                    Try again
-                </button>
                 <button onClick={handleCopy} className="flex-1 bg-purple-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-purple-700 transition-colors">
                     {isCopied ? 'Copied!' : 'Continue'}
+                </button>
+                <button onClick={onRegenerate} className="flex-1 bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors">
+                    Try again
                 </button>
             </div>
         </div>
@@ -365,16 +312,13 @@ const ReviewDisplay: React.FC<{ review: string; onRegenerate: () => void; onCopy
 
 type FlowStep = 'experience' | 'feedbackMethod' | 'privateFeedback' | 'submissionSuccess' | 'keywords' | 'generating' | 'review';
 
-// FIX: Changed from named export to a const to allow for a default export, ensuring consistency with other components.
 const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isOpen, onClose }) => {
     const [step, setStep] = useState<FlowStep>('experience');
     const [generatedReview, setGeneratedReview] = useState('');
     const [isGenerating, setIsGenerating] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [showTerms, setShowTerms] = useState(false);
-    const [showPostReview, setShowPostReview] = useState(false);
     
-    // FIX: Updated GoogleGenAI initialization to align with guidelines, removing the fallback for the API key.
     const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
     
     useEffect(() => {
@@ -384,7 +328,6 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
             setGeneratedReview('');
             setIsGenerating(false);
             setError(null);
-            setShowPostReview(false);
         }
     }, [isOpen]);
 
@@ -401,7 +344,6 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
         try {
             const prompt = `Write a positive, authentic-sounding Google review for a cafe named "${CAFE_NAME}". The review should be enthusiastic, around 40-60 words long, and incorporate the following themes: ${keywords.join(', ')}. Keep it natural and personal.`;
             
-            // FIX: Use ai.models.generateContent, correct model name, and correct response handling per Gemini API guidelines.
             const response = await ai.models.generateContent({
                 model: 'gemini-2.5-flash',
                 contents: prompt,
@@ -419,13 +361,92 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
     };
 
     const handleRegenerate = () => {
-        // This would require storing the last selected keywords
-        // For simplicity, we'll go back to the keyword selection step
         setStep('keywords');
     };
 
-    const handleCopyAndContinue = () => {
-        setShowPostReview(true);
+    const handleCopyAndContinue = (review: string) => {
+        const newWindow = window.open('', '_blank');
+        if (newWindow) {
+            const pageContent = `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Post Your Review</title>
+                    <script src="https://cdn.tailwindcss.com"></script>
+                    <style>
+                        body { font-family: 'Inter', sans-serif; background-color: #050505; }
+                        @keyframes fadeInUp {
+                            from { opacity: 0; transform: translateY(20px); }
+                            to { opacity: 1; transform: translateY(0); }
+                        }
+                        .animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+                    </style>
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+                </head>
+                <body class="text-gray-300 flex items-center justify-center min-h-screen p-4">
+                    <div class="bg-[#121212] border border-gray-800 rounded-2xl p-6 sm:p-8 max-w-md w-full relative text-center animate-fadeInUp">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-4">Post Review</h3>
+                        <p class="text-gray-400 mb-6 text-sm text-left">
+                            ${review.replace(/`/g, '\\`')}
+                        </p>
+                        
+                        <div class="bg-black/30 border border-gray-700 rounded-lg p-4 mb-6">
+                            <div class="flex justify-center text-yellow-400 mb-4 space-x-1">
+                                ${'<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>'.repeat(5)}
+                            </div>
+                            <textarea class="w-full bg-gray-800 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition resize-none" rows="3" placeholder="Share details of your own experience at this place"></textarea>
+                            <button class="w-full mt-4 bg-gray-700 text-white font-medium py-3 px-4 rounded-lg hover:bg-gray-600 transition-colors flex items-center justify-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                Add photos and videos
+                            </button>
+                        </div>
+
+                        <button id="continueBtn" class="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full transition-colors">
+                            Continue (5s)
+                        </button>
+                    </div>
+                    <script>
+                        let countdown = 5;
+                        const continueBtn = document.getElementById('continueBtn');
+                        const googleReviewUrl = "${GOOGLE_REVIEW_URL}";
+
+                        const redirect = () => {
+                            window.location.href = googleReviewUrl;
+                        };
+
+                        const intervalId = setInterval(() => {
+                            countdown--;
+                            if (continueBtn) {
+                                continueBtn.innerText = 'Continue (' + countdown + 's)';
+                            }
+                            if (countdown <= 0) {
+                                clearInterval(intervalId);
+                                redirect();
+                            }
+                        }, 1000);
+
+                        if (continueBtn) {
+                            continueBtn.onclick = () => {
+                                clearInterval(intervalId);
+                                redirect();
+                            };
+                        }
+                    </script>
+                </body>
+                </html>
+            `;
+            newWindow.document.write(pageContent);
+            newWindow.document.close();
+            onClose();
+        } else {
+            alert("Pop-up blocked! Please allow pop-ups for this site to be redirected.");
+        }
     };
 
     if (!isOpen) return null;
@@ -445,7 +466,7 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
             case 'generating':
                 return <GeneratingView />;
             case 'review':
-                return <ReviewDisplay review={generatedReview} onRegenerate={handleRegenerate} onCopyAndContinue={handleCopyAndContinue} onShowTerms={() => setShowTerms(true)} />;
+                return <ReviewDisplay review={generatedReview} onRegenerate={handleRegenerate} onCopyAndContinue={() => handleCopyAndContinue(generatedReview)} onShowTerms={() => setShowTerms(true)} />;
             default:
                 return null;
         }
@@ -467,10 +488,8 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
                 </div>
             </div>
             {showTerms && <TermsModal onClose={() => setShowTerms(false)} />}
-            {showPostReview && <PostReviewModal onClose={() => { setShowPostReview(false); onClose(); }} />}
         </>
     );
 };
 
-// FIX: Added a default export to resolve the module import error in App.tsx.
 export default Testimonials;
