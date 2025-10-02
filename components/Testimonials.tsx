@@ -24,7 +24,7 @@ const LottiePlayer: React.FC<{ animationPath: string; className?: string; }> = (
                 }
                 const animationData = await response.json();
 
-                if (animationContainer.current && (window as any).lottie) {
+                if (animationContainer.current) {
                     anim = lottie.loadAnimation({
                         container: animationContainer.current,
                         renderer: 'svg',
@@ -134,7 +134,7 @@ const FeedbackMethod: React.FC<{ onPrivate: () => void; onPublic: () => void; }>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Your Feedback, <span className="text-purple-400">Your Way</span></h1>
         <p className="text-gray-400 mb-8 text-sm max-w-sm mx-auto">We apologize for any inconvenience. Share your experience in the way that feels right for you.</p>
         {/* <LottiePlayer animationPath="./components/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" /> */}
-        <LottiePlayer animationPath="./public/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
+        <LottiePlayer animationPath="./feedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
         <div className="flex flex-col space-y-3">
              <button onClick={onPublic} className="bg-purple-600 text-white font-bold py-4 px-6 rounded-full hover:bg-purple-700 transition-all duration-300 transform hover:scale-105">
                 Share Publicly
