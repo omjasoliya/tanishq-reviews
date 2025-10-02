@@ -107,6 +107,23 @@ const ExperienceChoice: React.FC<{ onGreat: () => void; onConcern: () => void; }
                 I Need Help
             </button>
         </div>
+        <div className="mt-12 flex items-center justify-center space-x-2 text-gray-400">
+            <span className="text-base font-medium">Powered by</span>
+            <div className="flex items-center text-base font-bold text-white tracking-wider">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 24 24">
+                    <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M8 4H4v4" />
+                        <path d="M4 16v4h4" />
+                        <path d="M16 20h4v-4" />
+                        <path d="M20 8V4h-4" />
+                    </g>
+                    <g fill="currentColor">
+                        <path d="M9 7h6v1.2H9z M9 9.2h2v1.2H9z M13 9.2h2v1.2h-2z M9 11.4h6v1.2H9z M9 13.6h2v1.2H9z M11.5 13.6h2v1.2h-2z M9 15.8h2v1.2H9z M13.5 15.8h2v1.2h-2z" />
+                    </g>
+                </svg>
+                <span>Reviso</span>
+            </div>
+        </div>
     </div>
 );
 
