@@ -27,11 +27,13 @@ const Footer: React.FC = () => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         
-        const telegramMessage = `Company Name: ${companyName}\nEmail: ${email}\nMessage: ${message}`;
-        const encodedMessage = encodeURIComponent(telegramMessage);
-        
-        const url = `https://t.me/Om_0011?text=${encodedMessage}`;
-        window.open(url, '_blank');
+        const recipient = 'revisoteam@gmail.com';
+        const subject = `${companyName} - I want to purchase`;
+        const body = `Hello Reviso Team\n\n${message}\n\nThanks`;
+
+        const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.open(mailtoLink);
     };
 
     return (
@@ -58,8 +60,8 @@ const Footer: React.FC = () => {
                         </p>
                         <div className="mt-4 flex items-center text-gray-400">
                            <MailIcon />
-                            <a href="mailto:revisosupport@gmail.com" className="text-sm text-blue-400 hover:text-blue-300 transition-colors">
-                                revisosupport@gmail.com
+                            <a href="mailto:revisoteam@gmail.com" className="text-sm text-blue-400 hover:text-blue-300 transition-colors">
+                                revisoteam@gmail.com
                             </a>
                         </div>
                     </div>
