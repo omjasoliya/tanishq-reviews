@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { GoogleGenAI } from "@google/genai";
-import lottie from "lottie-web";
 
 // Cafe branding constants
 const CAFE_NAME = "DERO";
@@ -24,8 +23,8 @@ const LottiePlayer: React.FC<{ animationPath: string; className?: string; }> = (
                 }
                 const animationData = await response.json();
 
-                if (animationContainer.current) {
-                    anim = lottie.loadAnimation({
+                if (animationContainer.current && (window as any).lottie) {
+                    anim = (window as any).lottie.loadAnimation({
                         container: animationContainer.current,
                         renderer: 'svg',
                         loop: true,
@@ -133,8 +132,7 @@ const FeedbackMethod: React.FC<{ onPrivate: () => void; onPublic: () => void; }>
         <Stepper currentStep={2} />
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Your Feedback, <span className="text-purple-400">Your Way</span></h1>
         <p className="text-gray-400 mb-8 text-sm max-w-sm mx-auto">We apologize for any inconvenience. Share your experience in the way that feels right for you.</p>
-        {/* <LottiePlayer animationPath="./components/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" /> */}
-        <LottiePlayer animationPath="./feedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
+        <LottiePlayer animationPath="./components/feedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
         <div className="flex flex-col space-y-3">
              <button onClick={onPublic} className="bg-purple-600 text-white font-bold py-4 px-6 rounded-full hover:bg-purple-700 transition-all duration-300 transform hover:scale-105">
                 Share Publicly
@@ -157,8 +155,7 @@ const PrivateFeedbackForm: React.FC<{ onSubmit: () => void }> = ({ onSubmit }) =
             <Stepper currentStep={3} />
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">We’re Here to <span className="text-purple-400">Listen</span></h1>
             <p className="text-gray-400 mb-8 text-sm max-w-sm mx-auto">Thank you for sharing your feedback privately. Your thoughts help us get better. If you’re comfortable, please leave your contact info so we can reach out and assist you directly.</p>
-            {/* <LottiePlayer animationPath="./components/badfeedback-animation.json" className="w-64 h-64 mx-auto mb-8" /> */}
-            <LottiePlayer animationPath="./badfeedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
+            <LottiePlayer animationPath="./components/badfeedback-animation.json" className="w-64 h-64 mx-auto mb-8" />
             <form onSubmit={handleSubmit} className="space-y-4 text-left">
                 <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">Your Name</label>
@@ -219,21 +216,23 @@ const KeywordSelector: React.FC<{
     disabled: boolean;
 }> = ({ onGenerate, error, disabled }) => {
     const allKeywords = [
-        "Healthy & Wholesome Meals",
-        "Perfect Spot for Professionals",
-        "Expertly Brewed Coffee",
-        "Premium Eco-Friendly Packaging",
-        "Impeccable Cleanliness",
-        "Affordable, Quality Coffee",
-        "Relaxing & Cozy Ambiance",
-        "Highly Recommended Experience",
-        "Friendly & Courteous Staff"
+        { display: "Helpful Staff", value: "Helpful Staff" },
+        { display: "Polite service", value: "Polite service" },
+        { display: "Good atmosphere", value: "Good atmosphere" },
+        { display: "Cozy ambience", value: "Cozy ambience" },
+        { display: "Hot Chocolate", value: "Hot Chocolate" },
+        { display: "પાસ્તા મસ્ત હતા", value: "Pasta mast hata" },
+        { display: "બહુ જ સરસ", value: "Bahuj saras" },
+        { display: "Value for money", value: "Value for money" },
+        { display: "મજા આવી ગઈ", value: "Maja aavi gai" },
+        { display: "Highly recommend", value: "Highly recommend" },
+        { display: "Friendly Barista", value: "Friendly Barista" },
     ];
     const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
 
-    const toggleKeyword = (keyword: string) => {
+    const toggleKeyword = (keywordValue: string) => {
         setSelectedKeywords(prev =>
-            prev.includes(keyword) ? prev.filter(k => k !== keyword) : [...prev, keyword]
+            prev.includes(keywordValue) ? prev.filter(k => k !== keywordValue) : [...prev, keywordValue]
         );
     };
 
@@ -241,34 +240,29 @@ const KeywordSelector: React.FC<{
         <div className="max-w-2xl mx-auto">
             <Stepper currentStep={2} />
             <h2 className="text-2xl sm:text-3xl font-bold text-purple-400 mb-2">Create Your Review</h2>
-            <h3 className="text-lg sm:text-xl text-white mb-8">Select keywords that match your experience:</h3>
+            <h3 className="text-base sm:text-lg text-white mb-6">Select keywords that match your experience:</h3>
             
-            <div className="text-left mb-8 space-y-3">
-                {allKeywords.map(keyword => {
-                    const isSelected = selectedKeywords.includes(keyword);
-                    return (
-                    <button 
-                        key={keyword} 
-                        onClick={() => toggleKeyword(keyword)} 
-                        className={`w-full text-left p-4 rounded-lg border transition-all duration-200 flex items-center group ${
-                            isSelected 
-                            ? 'bg-purple-500/20 border-purple-500' 
-                            : 'bg-gray-900/50 border-gray-700 hover:bg-gray-800/50'
-                        }`}
-                    >
-                        <span className={`w-6 h-6 rounded-md mr-4 flex-shrink-0 flex items-center justify-center border-2 transition-all duration-200 ${
-                            isSelected 
-                            ? 'bg-purple-500 border-purple-500' 
-                            : 'border-gray-500 group-hover:border-purple-400'
-                        }`}>
-                            <CheckIcon className={`w-4 h-4 text-white transition-all duration-300 ease-out transform ${isSelected ? 'scale-100 rotate-0' : 'scale-0 -rotate-45'}`} />
-                        </span>
-                        <span className={`${isSelected ? 'text-white' : 'text-gray-300'}`}>{keyword}</span>
-                    </button>
-                )})}
+            <div className="bg-black/30 border border-gray-800 rounded-xl p-6 w-full shadow-inner mb-8">
+                <div className="flex flex-wrap gap-3 justify-center">
+                    {allKeywords.map(keyword => {
+                        const isSelected = selectedKeywords.includes(keyword.value);
+                        return (
+                            <button 
+                                key={keyword.value} 
+                                onClick={() => toggleKeyword(keyword.value)} 
+                                className={`text-sm font-medium px-4 py-2 rounded-md transition-colors duration-300 ${
+                                isSelected 
+                                ? 'bg-blue-600 text-white' 
+                                : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                            }`}>
+                                {keyword.display}
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
 
-            {error && <p className="bg-red-900/30 border border-red-500/50 text-red-300 p-3 rounded-lg mb-4 text-sm">{error}</p>}
+            {error && <p className="bg-red-900/30 border border-red-500/50 text-red-300 p-3 rounded-lg mb-4 text-sm">There was an unexpected error. Finish what you were doing.</p>}
             
             <button onClick={() => onGenerate(selectedKeywords)} disabled={selectedKeywords.length === 0 || disabled} className="w-full bg-purple-600 text-white font-bold py-4 px-6 rounded-lg hover:bg-purple-700 transition-colors disabled:bg-gray-600 disabled:cursor-not-allowed">
                 {disabled ? 'Generating...' : 'Generate Review'}
@@ -284,8 +278,7 @@ const GeneratingView: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-purple-400 mb-8">Crafting Your Perfect Review...</h2>
             <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-8">
                 <div className="flex flex-col items-center justify-center">
-                    {/* <LottiePlayer animationPath='./components/generating-animation.json' className="w-[32rem] h-[32rem] max-w-full mx-auto mb-4" /> */}
-                    <LottiePlayer animationPath='./generating-animation.json' className="w-[32rem] h-[32rem] max-w-full mx-auto mb-4" />
+                    <LottiePlayer animationPath='./components/generating-animation.json' className="w-[32rem] h-[32rem] max-w-full mx-auto mb-4" />
                     <p className="text-gray-400 animate-pulse-text text-lg">Our AI is brewing something special!</p>
                 </div>
             </div>
@@ -363,7 +356,7 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
         setStep('generating');
         
         try {
-            const prompt = `Write a positive, authentic-sounding Google review for a cafe named "${CAFE_NAME}". The review should be enthusiastic, around 40-60 words long, and incorporate the following themes: ${keywords.join(', ')}. Keep it natural and personal.`;
+            const prompt = `Write a positive, authentic-sounding Google review for a cafe named "${CAFE_NAME}". The review should be enthusiastic, around 40-60 words long, and incorporate the following themes: ${keywords.join(', ')}. The review must be a mix of English and Gujarati languages (in the style of Hinglish or Gujlish). For the English words, please introduce some common, natural-sounding spelling mistakes to make it sound more like a real, casual user review. For example, 'atmosphere' could be 'atmospher', 'amazing' could be 'amazin'. Keep the tone natural and personal. Do not include any special characters like asterisks (*) or emojis for decoration.`;
             
             const response = await ai.models.generateContent({
                 model: 'gemini-2.5-flash',
