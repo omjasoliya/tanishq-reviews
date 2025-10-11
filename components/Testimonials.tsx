@@ -2,11 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { GoogleGenAI } from "@google/genai";
 
 // Cafe branding constants
-const CAFE_NAME = "DERO";
-const CAFE_LOGO_URL = "https://ugc.production.linktr.ee/a9f052f6-e6ac-41d0-9fc8-765c1f4c86c3_dero-logo-jpg.jpeg?io=true&size=avatar-v3_0";
-const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ9_OUd1at4TsR1B-V9bXiYIg";
+// const CAFE_NAME = "DERO";
+// const CAFE_LOGO_URL = "https://ugc.production.linktr.ee/a9f052f6-e6ac-41d0-9fc8-765c1f4c86c3_dero-logo-jpg.jpeg?io=true&size=avatar-v3_0";
+// const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ9_OUd1at4TsR1B-V9bXiYIg";
 
-
+// Cafe branding constants
+const CAFE_NAME = "Social Blend";
+const CAFE_LOGO_URL = "https://lh3.googleusercontent.com/d/1lqdWdQswAziNlLMcYetxC0mZ4ATmffly";
+const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJj8bjLxxJ4DsRmCKIY730WBA";
 // --- HELPER & ICON COMPONENTS ---
 
 const LottiePlayer: React.FC<{ animationPath: string; className?: string; }> = ({ animationPath, className }) => {
