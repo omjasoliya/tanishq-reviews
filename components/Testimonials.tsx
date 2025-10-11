@@ -218,18 +218,31 @@ const KeywordSelector: React.FC<{
     error: string | null;
     disabled: boolean;
 }> = ({ onGenerate, error, disabled }) => {
+    // const allKeywords = [
+    //     { display: "Helpful Staff", value: "Helpful Staff" },
+    //     { display: "Polite service", value: "Polite service" },
+    //     { display: "Good atmosphere", value: "Good atmosphere" },
+    //     { display: "Cozy ambience", value: "Cozy ambience" },
+    //     { display: "Hot Chocolate", value: "Hot Chocolate" },
+    //     { display: "પાસ્તા મસ્ત હતા", value: "Pasta mast hata" },
+    //     { display: "બહુ જ સરસ", value: "Bahuj saras" },
+    //     { display: "Value for money", value: "Value for money" },
+    //     { display: "મજા આવી ગઈ", value: "Maja aavi gai" },
+    //     { display: "Highly recommend", value: "Highly recommend" },
+    //     { display: "Friendly Barista", value: "Friendly Barista" },
+    // ];
     const allKeywords = [
         { display: "Helpful Staff", value: "Helpful Staff" },
         { display: "Polite service", value: "Polite service" },
         { display: "Good atmosphere", value: "Good atmosphere" },
         { display: "Cozy ambience", value: "Cozy ambience" },
-        { display: "Hot Chocolate", value: "Hot Chocolate" },
+        { display: "Drooling Makhani Pizza", value: "Drooling Makhani Pizza" },
         { display: "પાસ્તા મસ્ત હતા", value: "Pasta mast hata" },
         { display: "બહુ જ સરસ", value: "Bahuj saras" },
         { display: "Value for money", value: "Value for money" },
         { display: "મજા આવી ગઈ", value: "Maja aavi gai" },
         { display: "Highly recommend", value: "Highly recommend" },
-        { display: "Friendly Barista", value: "Friendly Barista" },
+        { display: "Mexican Burrit Rice", value: "Mexican Burrit Rice" },
     ];
     const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
 
