@@ -16,16 +16,16 @@ const KeywordsVisual: React.FC = () => {
     // Define keyword sets, including multi-language examples
     const keywordSets = [
       {
-        id: 'cafe-en',
-        keywords: ["Amazing food", "Cozy ambience", "great service", "perfectly made", "Fresh food", "Premium cafe", "200-400", "Taste", "Hygiene", "Coffee expert", "Great coffee", "Mocktails", "French fries", "Burger"],
+        id: 'jewelry-en',
+        keywords: ["Amazing designs", "Elegant showroom", "great service", "perfectly crafted", "Pure gold", "Premium jewelry", "Bridal collection", "Diamonds", "Hallmarked", "Jewellery expert", "Polite staff", "Necklace", "Bangles", "Rings"],
       },
       {
-        id: 'food-multi',
-        keywords: ["mast pasta hata", "great mocktails", "hygienic place", "value for money", "muje coffee achi lagi", "nice music", "best for dates", "quick service", "પૈસા વસૂલ", "સરસ વાતાવરણ", "Helpful Staff"],
+        id: 'jewelry-multi',
+        keywords: ["saras design hati", "great service", "trusted place", "value for money", "mujhhe designs achi lagi", "nice ambience", "best for weddings", "quick billing", "પૈસા વસૂલ", "સરસ સ્ટોર", "Helpful Staff"],
       },
       {
         id: 'service-en',
-        keywords: ["Helpful Staff", "Polite service", "Fast checkout", "Knowledgeable", "Went above and beyond", "Clean store", "Great deals", "Easy to find", "Highly recommend", "Friendly Barista", "Expert Mixologist"],
+        keywords: ["Helpful Staff", "Polite service", "Fast checkout", "Knowledgeable", "Went above and beyond", "Clean store", "Great deals", "Easy to find", "Highly recommend", "Friendly Executive", "Gemologist Expert"],
       }
     ];
 
@@ -86,10 +86,10 @@ const KeywordsVisual: React.FC = () => {
 
 const AiCraftsVisual: React.FC = () => (
     <div className="relative aspect-[4/3] w-full bg-gray-900/50 rounded-2xl overflow-hidden border border-gray-800 p-6 shadow-2xl shadow-blue-500/10 flex items-center justify-center">
-        <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Man in a cafe" className="absolute inset-0 w-full h-full object-cover opacity-20" />
+        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?q=80&w=1200&auto=format&fit=crop" alt="Jewelry showcase" className="absolute inset-0 w-full h-full object-cover opacity-20" />
         <div className="relative w-full max-w-xs bg-black/70 backdrop-blur-sm border border-gray-700/50 rounded-lg p-4 shadow-lg">
             <p className="text-sm text-gray-300 italic">
-                "The best cafe in Vesu, offering a cozy ambiance, exceptional service, and delectable food! The hummus with pita was perfectly made. A must-visit spot here in Vesu! ✨"
+                "The best jewelry store in South Extension, offering an elegant showroom, exceptional service, and gorgeous designs! The gold necklace was perfectly crafted. A must-visit store in Delhi! ✨"
             </p>
         </div>
     </div>
@@ -104,7 +104,7 @@ const PublishVisual: React.FC = () => (
                 ))}
             </div>
             <p className="text-sm text-gray-300 mb-4">
-                Amazing cafe with a cozy ambiance, great service, and delicious food! Loved the Hummus with pita - perfectly made. A must-visit spot! 🙌
+                Amazing jewelry store with an elegant showroom, great service, and beautiful designs! Loved the bridal gold collection - perfectly crafted. A must-visit spot! 🙌
             </p>
             <button className="w-full bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20">
                 Post Review

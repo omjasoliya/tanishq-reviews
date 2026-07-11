@@ -7,9 +7,9 @@ import { GoogleGenAI } from "@google/genai";
 // const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ9_OUd1at4TsR1B-V9bXiYIg";
 
 // Cafe branding constants
-const CAFE_NAME = "Social Blend";
-const CAFE_LOGO_URL = "https://lh3.googleusercontent.com/d/1lqdWdQswAziNlLMcYetxC0mZ4ATmffly";
-const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJj8bjLxxJ4DsRmCKIY730WBA";
+const CAFE_NAME = "Tanishq Jewellery - Delhi - South Extension";
+const CAFE_LOGO_URL = "https://upload.wikimedia.org/wikipedia/commons/7/71/Tanishq_Logo.svg";
+const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJEV_DCl3iDDkREH0rfSYLvD4";
 // --- HELPER & ICON COMPONENTS ---
 
 const LottiePlayer: React.FC<{ animationPath: string; className?: string; }> = ({ animationPath, className }) => {
@@ -97,8 +97,8 @@ const Stepper: React.FC<{ currentStep: number }> = ({ currentStep }) => {
 const ExperienceChoice: React.FC<{ onGreat: () => void; onConcern: () => void; }> = ({ onGreat, onConcern }) => (
     <div className="max-w-md mx-auto">
         <Stepper currentStep={1} />
-        <div className="w-48 h-48 bg-black/30 border-2 border-purple-700/50 rounded-full flex flex-col items-center justify-center text-white p-1 shadow-lg mx-auto mb-10 overflow-hidden">
-             <img src={CAFE_LOGO_URL} alt={`${CAFE_NAME} Logo`} className="w-full h-full object-cover rounded-full" />
+        <div className="w-48 h-48 bg-white border-2 border-purple-700/50 rounded-full flex flex-col items-center justify-center text-white p-4 shadow-lg mx-auto mb-10 overflow-hidden">
+             <img src={CAFE_LOGO_URL} alt={`${CAFE_NAME} Logo`} className="w-full h-full object-contain rounded-full" />
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">Share Your <br /><span className="animate-text-shimmer">Amazing</span> <span className="text-purple-400">Moments</span></h1>
         <p className="text-gray-400 mb-8">We’d love to hear how your time at {CAFE_NAME} felt. Your feedback matters</p>
@@ -232,17 +232,17 @@ const KeywordSelector: React.FC<{
     //     { display: "Friendly Barista", value: "Friendly Barista" },
     // ];
     const allKeywords = [
+        { display: "Exquisite Designs", value: "Exquisite Designs" },
         { display: "Helpful Staff", value: "Helpful Staff" },
         { display: "Polite service", value: "Polite service" },
-        { display: "Good atmosphere", value: "Good atmosphere" },
-        { display: "Cozy ambience", value: "Cozy ambience" },
-        { display: "Drooling Makhani Pizza", value: "Drooling Makhani Pizza" },
-        { display: "પાસ્તા મસ્ત હતા", value: "Pasta mast hata" },
-        { display: "બહુ જ સરસ", value: "Bahuj saras" },
-        { display: "Value for money", value: "Value for money" },
-        { display: "મજા આવી ગઈ", value: "Maja aavi gai" },
+        { display: "Beautiful Showroom", value: "Beautiful Showroom" },
+        { display: "Gold & Diamonds", value: "Gold & Diamonds" },
+        { display: "બહુ જ સરસ ડિઝાઇન", value: "Bahuj saras design" },
+        { display: "शानदार कलेक्शन", value: "Shandar collection" },
+        { display: "Hallmark Certified", value: "Hallmark Certified" },
+        { display: "मजा आ गया शॉपिंग करके", value: "Maja aa gaya shopping karke" },
         { display: "Highly recommend", value: "Highly recommend" },
-        { display: "Mexican Burrit Rice", value: "Mexican Burrit Rice" },
+        { display: "Bridal Jewellery", value: "Bridal Jewellery" },
     ];
     const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
 
@@ -349,7 +349,8 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
     const [error, setError] = useState<string | null>(null);
     const [showTerms, setShowTerms] = useState(false);
     
-    const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
+    const apiKey = process.env.API_KEY || "";
+    const ai = apiKey ? new GoogleGenAI({apiKey}) : null;
     
     useEffect(() => {
         if (isOpen) {
@@ -367,12 +368,19 @@ const Testimonials: React.FC<{ isOpen: boolean; onClose: () => void; }> = ({ isO
             return;
         }
 
+        if (!ai) {
+            setError('Gemini API key is missing. Please set GEMINI_API_KEY in your .env.local file.');
+            setIsGenerating(false);
+            setStep('keywords');
+            return;
+        }
+
         setError(null);
         setIsGenerating(true);
         setStep('generating');
         
         try {
-            const prompt = `Write a positive, authentic-sounding Google review for a cafe named "${CAFE_NAME}". The review should be enthusiastic, around 40-60 words long, and incorporate the following themes: ${keywords.join(', ')}. The review must be a mix of English and Gujarati languages (in the style of Hinglish or Gujlish). For the English words, please introduce some common, natural-sounding spelling mistakes to make it sound more like a real, casual user review. For example, 'atmosphere' could be 'atmospher', 'amazing' could be 'amazin'. Keep the tone natural and personal. Do not include any special characters like asterisks (*) or emojis for decoration.`;
+            const prompt = `Write a positive, authentic-sounding Google review for a premium jewelry store named "${CAFE_NAME}". The review should be enthusiastic, around 40-60 words long, and incorporate the following themes: ${keywords.join(', ')}. The review must be a natural mix of English and Hindi or Gujarati languages (in the style of Hinglish or Gujlish, depending on the language of the chosen themes). For the English words, please introduce some common, natural-sounding spelling mistakes to make it sound more like a real, casual customer review. For example, 'designs' could be 'desins', 'amazing' could be 'amazin', 'collection' could be 'colecshn'. Keep the tone natural, celebratory, and personal. Do not include any special characters like asterisks (*) or emojis for decoration.`;
             
             const response = await ai.models.generateContent({
                 model: 'gemini-2.5-flash',

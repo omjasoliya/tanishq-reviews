@@ -170,14 +170,18 @@ const AuthenticityVisual: React.FC = () => {
 
 
 // --- ICONS FOR THEME CARDS ---
-const CoffeeIcon: React.FC<{className?: string}> = ({className}) => <svg xmlns="http://www.w3.org/2000/svg" className={`h-8 w-8 ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>;
+const JewelryIcon: React.FC<{className?: string}> = ({className}) => (
+    <svg xmlns="http://www.w3.org/2000/svg" className={`h-8 w-8 ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3L4 9l8 12 8-12-8-6z M4 9h16 M12 3v18" />
+    </svg>
+);
 const RestaurantIcon: React.FC<{className?: string}> = ({className}) => <svg xmlns="http://www.w3.org/2000/svg" className={`h-8 w-8 ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 000-18h.01a9 9 0 000 18H12z" /><path strokeLinecap="round" strokeLinejoin="round" d="M7 21a9 9 0 010-18h.01a9 9 0 010 18H7z" /></svg>;
 const BarIcon: React.FC<{className?: string}> = ({className}) => <svg xmlns="http://www.w3.org/2000/svg" className={`h-8 w-8 ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
 const BusinessIcon: React.FC<{className?: string}> = ({className}) => <svg xmlns="http://www.w3.org/2000/svg" className={`h-8 w-8 ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>;
 
 const AIPersonalizationVisual: React.FC = () => {
     const themes = [
-        { name: 'Caffè Rossi', icon: CoffeeIcon, color: 'text-orange-400', borderColor: 'border-orange-500/50', glowColor: 'shadow-orange-500/20', buttonColor: 'bg-orange-500/20 hover:bg-orange-500/30 border-orange-400/30', placeholder: 'Absolutely charming spot! The espresso was perfect, and the atmosphere felt straight out of a classic Italian film...' },
+        { name: 'Tanishq South Ext.', icon: JewelryIcon, color: 'text-amber-400', borderColor: 'border-amber-500/50', glowColor: 'shadow-amber-500/20', buttonColor: 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-400/30', placeholder: 'Beautiful showroom in South Extension! The staff was incredibly helpful, and the gold bridal collection designs were absolutely stunning. Highly recommend this store!' },
         { name: 'Spice Villa', icon: RestaurantIcon, color: 'text-rose-400', borderColor: 'border-rose-500/50', glowColor: 'shadow-rose-500/20', buttonColor: 'bg-rose-500/20 hover:bg-rose-500/30 border-rose-400/30', placeholder: 'An exquisite experience. The flavors were rich, and the service was impeccable. Highly recommended for a special night out.' },
         { name: 'The Public House', icon: BarIcon, color: 'text-amber-400', borderColor: 'border-amber-500/50', glowColor: 'shadow-amber-500/20', buttonColor: 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-400/30', placeholder: 'Great vibes and even better drinks. The bartenders know their stuff. A perfect place to unwind after a long week.' },
         { name: 'Business Service', icon: BusinessIcon, color: 'text-blue-400', borderColor: 'border-blue-500/50', glowColor: 'shadow-blue-500/20', buttonColor: 'bg-blue-500/20 hover:bg-blue-500/30 border-blue-400/30', placeholder: 'Professional, efficient, and incredibly knowledgeable. They went above and beyond our expectations and were a pleasure to work with from start to finish.' },
@@ -320,7 +324,7 @@ const Benefits: React.FC = () => {
                     </Card>
                     <Card
                         title="AI Personalization"
-                        description="Generate reviews that match your business's unique vibe. From cozy cafés to professional services, our AI adapts to your brand."
+                        description="Generate reviews that match your business's unique vibe. From elegant jewelry boutiques to professional services, our AI adapts to your brand."
                         className="lg:col-span-2"
                     >
                         <AIPersonalizationVisual />
